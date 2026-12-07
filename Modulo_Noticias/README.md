@@ -51,9 +51,11 @@ DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/CadastroMuseu2?...", "r
 
 ### Usuários de teste
 
-| E-mail | Senha | Perfil |
+
 | admin@museu.br | admin1234 | Administrador |
+
 | editor@museu.br | editor1234 | Editor |
+
 | leitor@gmail.com | leitor1234 | Leitor |
 
 ## Documentação
