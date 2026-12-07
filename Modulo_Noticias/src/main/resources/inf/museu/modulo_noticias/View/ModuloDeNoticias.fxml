@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    VIEW PRINCIPAL - Módulo de Notícias
+    Agrega o menu de navegação para os demais módulos (telas) e uma área central
+    onde as outras views são carregadas.
+    Controller: inf.museu.modulo_noticias.Controller.ModuloDeNoticiasController
+    Ver GLOSSARIO_VIEWS.md na raiz do projeto.
+-->
+<BorderPane fx:id="painelPrincipal"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="inf.museu.modulo_noticias.Controller.ModuloDeNoticiasController"
+            prefHeight="720.0" prefWidth="1100.0"
+            stylesheets="@css/estilo.css" styleClass="raiz">
+
+    <!-- ===== TOPO: menu + barra do usuário logado ===== -->
+    <top>
+        <VBox>
+            <MenuBar fx:id="barraMenu">
+                <!-- Visível para todos os perfis -->
+                <Menu fx:id="menuInicio" text="Início">
+                    <MenuItem fx:id="itemFeed" onAction="#btnAbrirFeedActionPerformed" text="Feed de notícias"/>
+                </Menu>
+
+                <!-- Visível para EDITOR e ADMINISTRADOR (equipe do museu) -->
+                <Menu fx:id="menuNoticias" text="Notícias">
+                    <MenuItem fx:id="itemCadastrarNoticia" onAction="#btnAbrirCadastrarNoticiaActionPerformed" text="Cadastrar notícia"/>
+                    <MenuItem fx:id="itemGerenciarNoticias" onAction="#btnAbrirGerenciarNoticiasActionPerformed" text="Gerenciar / publicar notícias"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem fx:id="itemGerenciarCategorias" onAction="#btnAbrirGerenciarCategoriasActionPerformed" text="Gerenciar categorias"/>
+                </Menu>
+
+                <!-- Visível somente para ADMINISTRADOR -->
+                <Menu fx:id="menuAdministracao" text="Administração">
+                    <MenuItem fx:id="itemCadastrarUsuario" onAction="#btnAbrirCadastrarUsuarioActionPerformed" text="Cadastrar usuário"/>
+                    <MenuItem fx:id="itemGerenciarUsuarios" onAction="#btnAbrirGerenciarUsuariosActionPerformed" text="Gerenciar usuários"/>
+                </Menu>
+
+                <!-- Visível para todos os perfis -->
+                <Menu fx:id="menuMinhaConta" text="Minha conta">
+                    <MenuItem fx:id="itemEditarPerfil" onAction="#btnAbrirEditarPerfilActionPerformed" text="Editar meus dados"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem fx:id="itemLogout" onAction="#btnLogoutActionPerformed" text="Sair (logout)"/>
+                </Menu>
+            </MenuBar>
+
+            <HBox fx:id="barraUsuario" styleClass="barra-usuario" alignment="CENTER_LEFT" spacing="12.0">
+                <padding>
+                    <Insets top="10.0" right="16.0" bottom="10.0" left="16.0"/>
+                </padding>
+                <Label fx:id="lblTituloApp" text="Museu · Módulo de Notícias" styleClass="titulo-app"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblUsuarioLogado" text="Usuário: —"/>
+                <Label fx:id="lblPerfilLogado" text="—" styleClass="badge-perfil"/>
+                <Button fx:id="btnLogout" onAction="#btnLogoutActionPerformed" text="Sair" styleClass="botao-secundario"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ===== CENTRO: área onde as demais views são carregadas ===== -->
+    <center>
+        <StackPane fx:id="areaConteudo" styleClass="area-conteudo">
+            <padding>
+                <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+            </padding>
+            <VBox fx:id="painelBoasVindas" alignment="CENTER" spacing="8.0">
+                <Label fx:id="lblBoasVindas" text="Bem-vindo(a) ao Módulo de Notícias" styleClass="titulo-tela"/>
+                <Label fx:id="lblInstrucaoBoasVindas" text="Use o menu acima para navegar entre os módulos." styleClass="dica"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <!-- ===== RODAPÉ: barra de status ===== -->
+    <bottom>
+        <HBox fx:id="barraStatus" styleClass="barra-status" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="6.0" right="16.0" bottom="6.0" left="16.0"/>
+            </padding>
+            <Label fx:id="lblStatus" text="Pronto."/>
+        </HBox>
+    </bottom>
+</BorderPane>

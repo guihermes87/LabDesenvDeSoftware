@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    VIEW - Feed de notícias (todos os perfis)
+    Controller: inf.museu.modulo_noticias.Controller.FeedNoticiasController
+    Lista apenas notícias PUBLICADAS: primeiro as em destaque (★), depois da mais recente para a mais antiga.
+    Ao selecionar uma notícia, a visualização completa aparece no painel da direita.
+-->
+<VBox fx:id="painelFeed"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="inf.museu.modulo_noticias.Controller.FeedNoticiasController"
+      spacing="12.0" prefHeight="680.0" prefWidth="1100.0"
+      stylesheets="@css/estilo.css" styleClass="raiz">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label fx:id="lblTituloFeed" text="Feed de notícias" styleClass="titulo-tela"/>
+
+    <!-- Busca e filtro -->
+    <HBox fx:id="barraFiltrosFeed" spacing="10.0" alignment="CENTER_LEFT">
+        <TextField fx:id="txtBuscaFeed" promptText="Buscar pelo título" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="cbFiltroCategoriaFeed" promptText="Todas as categorias" prefWidth="200.0"/>
+        <Button fx:id="btnBuscarFeed" onAction="#btnBuscarFeedActionPerformed" text="Buscar" styleClass="botao-primario" defaultButton="true"/>
+        <Button fx:id="btnLimparFiltrosFeed" onAction="#btnLimparFiltrosFeedActionPerformed" text="Limpar" styleClass="botao-secundario"/>
+    </HBox>
+
+    <SplitPane fx:id="splitFeed" dividerPositions="0.42" VBox.vgrow="ALWAYS">
+
+        <!-- ===== Lado esquerdo: lista ===== -->
+        <VBox fx:id="painelListaFeed" spacing="8.0" minWidth="320.0">
+            <padding>
+                <Insets top="8.0" right="8.0" bottom="8.0" left="8.0"/>
+            </padding>
+
+            <Label fx:id="lblTituloRecentes" text="Mais recentes" styleClass="secao-titulo"/>
+            <ListView fx:id="lstNoticiasFeed" VBox.vgrow="ALWAYS">
+                <placeholder>
+                    <Label text="Nenhuma notícia publicada."/>
+                </placeholder>
+            </ListView>
+
+            <Label fx:id="lblTotalFeed" text="0 notícia(s)" styleClass="dica"/>
+        </VBox>
+
+        <!-- ===== Lado direito: visualização completa ===== -->
+        <ScrollPane fx:id="scrollDetalheNoticia" fitToWidth="true">
+            <VBox fx:id="cardDetalheNoticia" styleClass="card" spacing="10.0">
+                <padding>
+                    <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
+                </padding>
+
+                <Label fx:id="lblDestaqueDetalhe" text="★ Destaque" styleClass="badge-destaque" visible="false" managed="false"/>
+                <Label fx:id="lblTituloDetalhe" text="Selecione uma notícia para ler" styleClass="noticia-titulo" wrapText="true"/>
+
+                <HBox fx:id="barraInfoDetalhe" spacing="10.0" alignment="CENTER_LEFT">
+                    <Label fx:id="lblCategoriaDetalhe" text="" styleClass="badge-categoria"/>
+                    <Label fx:id="lblAutorDetalhe" text="" styleClass="dica"/>
+                    <Label fx:id="lblDataDetalhe" text="" styleClass="dica"/>
+                </HBox>
+
+                <StackPane fx:id="molduraCapaDetalhe" styleClass="moldura-imagem" maxWidth="Infinity">
+                    <ImageView fx:id="imgCapaDetalhe" fitWidth="560.0" fitHeight="315.0" preserveRatio="true"/>
+                </StackPane>
+
+                <Label fx:id="lblResumoDetalhe" text="" styleClass="noticia-resumo" wrapText="true"/>
+                <Separator/>
+                <Label fx:id="lblTextoDetalhe" text="" styleClass="noticia-texto" wrapText="true"/>
+
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <Button fx:id="btnFecharNoticia" onAction="#btnFecharNoticiaActionPerformed" text="Fechar" styleClass="botao-secundario"/>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </SplitPane>
+
+    <Label fx:id="lblMensagemFeed" text="" styleClass="mensagem-erro" wrapText="true"/>
+</VBox>

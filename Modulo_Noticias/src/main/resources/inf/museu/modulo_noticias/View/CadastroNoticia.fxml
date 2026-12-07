@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    VIEW - Cadastro de notícias e categorias (EDITOR e ADMINISTRADOR)
+    Controller: inf.museu.modulo_noticias.Controller.CadastroNoticiaController
+    Abas:
+      tabNoticia            -> formulário da notícia (título, resumo, texto, capa, categoria, autor, data, situação, destaque)
+      tabNoticiasCadastradas -> lista para editar e excluir (filtro por situação)
+      tabCategorias         -> cadastro de categorias (somente ADMINISTRADOR)
+    Somente notícias com situação "Publicada" aparecem no feed.
+-->
+
+<TabPane fx:id="tabPaneNoticias" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="inf.museu.modulo_noticias.Controller.CadastroNoticiaController">
+
+     <!-- ================= ABA 1: NOTÍCIA ================= -->
+     <Tab fx:id="tabNoticia" text="Notícia">
+         <ScrollPane fx:id="scrollNoticia" fitToWidth="true">
+             <VBox fx:id="cardNoticia" spacing="14.0" styleClass="card">
+                 <padding>
+                     <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                 </padding>
+
+                 <Label fx:id="lblTituloCadastroNoticia" styleClass="titulo-tela" text="Cadastro de notícia" />
+
+                 <GridPane fx:id="gridNoticia" hgap="12.0" vgap="10.0">
+                     <columnConstraints>
+                         <ColumnConstraints minWidth="140.0" prefWidth="160.0" />
+                         <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+
+                     <Label styleClass="campo-rotulo" text="Título" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                     <TextField fx:id="txtTituloNoticia" promptText="Título da notícia" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                     <Label styleClass="campo-rotulo" text="Resumo" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                     <TextArea fx:id="txtResumoNoticia" prefRowCount="3" promptText="Resumo exibido no feed" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                     <Label styleClass="campo-rotulo" text="Texto" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+                     <TextArea fx:id="txtTextoNoticia" prefRowCount="10" promptText="Texto completo da notícia" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                     <Label styleClass="campo-rotulo" text="Imagem de capa" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+                     <HBox fx:id="boxImagemCapa" alignment="CENTER_LEFT" spacing="12.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                         <StackPane fx:id="molduraImagemCapa" minHeight="135.0" minWidth="240.0" prefHeight="135.0" prefWidth="240.0" styleClass="moldura-imagem">
+                             <Label fx:id="lblSemImagem" styleClass="dica" text="Sem imagem" />
+                             <ImageView fx:id="imgCapaNoticia" fitHeight="135.0" fitWidth="240.0" preserveRatio="true" />
+                         </StackPane>
+                         <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                             <TextField fx:id="txtUrlImagem" promptText="Cole a URL da imagem (https://...)" />
+                             <Button fx:id="btnCarregarImagem" onAction="#btnCarregarImagemActionPerformed" styleClass="botao-secundario" text="Carregar" />
+                             <Label fx:id="lblArquivoImagem" styleClass="dica" text="Nenhuma imagem carregada" wrapText="true" />
+                         </VBox>
+                     </HBox>
+
+                     <Label styleClass="campo-rotulo" text="Categoria" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                     <ComboBox fx:id="cbCategoriaNoticia" maxWidth="Infinity" promptText="Selecione a categoria" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                     <Label styleClass="campo-rotulo" text="Autor" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                     <TextField fx:id="txtAutorNoticia" promptText="Nome do autor" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                     <Label styleClass="campo-rotulo" text="Data de publicação" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                     <DatePicker fx:id="dpDataPublicacao" maxWidth="Infinity" promptText="dd/mm/aaaa" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                     <Label styleClass="campo-rotulo" text="Situação" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                     <HBox fx:id="boxSituacao" alignment="CENTER_LEFT" spacing="20.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                         <RadioButton fx:id="rdoRascunho" selected="true" text="Rascunho">
+                             <toggleGroup>
+                                 <ToggleGroup fx:id="grupoSituacao" />
+                             </toggleGroup>
+                         </RadioButton>
+                         <RadioButton fx:id="rdoPublicada" text="Publicada" toggleGroup="$grupoSituacao" />
+                         <RadioButton fx:id="rdoArquivada" text="Arquivada" toggleGroup="$grupoSituacao" />
+                     </HBox>
+
+                     <Label styleClass="campo-rotulo" text="Destaque" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                     <CheckBox fx:id="chkDestaqueNoticia" text="Notícia em destaque (aparece primeiro no feed)" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                 </GridPane>
+
+                 <Label fx:id="lblDicaSituacao" styleClass="dica" text="Somente notícias com situação &quot;Publicada&quot; aparecem no feed." wrapText="true" />
+                 <Label fx:id="lblMensagemNoticia" styleClass="mensagem-erro" text="" wrapText="true" />
+
+                 <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                     <Button fx:id="btnLimparNoticia" cancelButton="true" onAction="#btnLimparNoticiaActionPerformed" styleClass="botao-secundario" text="Limpar" />
+                     <Button fx:id="btnSalvarNoticia" defaultButton="true" onAction="#btnSalvarNoticiaActionPerformed" styleClass="botao-primario" text="Salvar notícia" />
+                 </HBox>
+             </VBox>
+         </ScrollPane>
+     </Tab>
+
+     <!-- ================= ABA 2: NOTÍCIAS CADASTRADAS ================= -->
+     <Tab fx:id="tabNoticiasCadastradas" text="Notícias cadastradas">
+         <VBox fx:id="painelNoticiasCadastradas" spacing="12.0">
+             <padding>
+                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+             </padding>
+
+             <Label fx:id="lblTituloNoticiasCadastradas" styleClass="titulo-tela" text="Notícias cadastradas" />
+
+             <HBox fx:id="barraFiltrosNoticias" alignment="CENTER_LEFT" spacing="10.0">
+                 <Label styleClass="campo-rotulo" text="Situação:" />
+                 <ComboBox fx:id="cbFiltroSituacaoNoticia" onAction="#cbFiltroSituacaoNoticiaActionPerformed" prefWidth="160.0" promptText="Situação">
+                     <items>
+                         <FXCollections fx:factory="observableArrayList">
+                             <String fx:value="Todas" />
+                             <String fx:value="Rascunho" />
+                             <String fx:value="Publicada" />
+                             <String fx:value="Arquivada" />
+                         </FXCollections>
+                     </items>
+                 </ComboBox>
+             </HBox>
+
+             <TableView fx:id="tblNoticias" VBox.vgrow="ALWAYS">
+                 <columns>
+                     <TableColumn fx:id="colIdNoticia" prefWidth="50.0" text="ID" />
+                     <TableColumn fx:id="colTituloNoticia" prefWidth="280.0" text="Título" />
+                     <TableColumn fx:id="colCategoriaNoticia" prefWidth="120.0" text="Categoria" />
+                     <TableColumn fx:id="colAutorNoticia" prefWidth="140.0" text="Autor" />
+                     <TableColumn fx:id="colDataNoticia" prefWidth="100.0" text="Publicação" />
+                     <TableColumn fx:id="colSituacaoNoticia" prefWidth="100.0" text="Situação" />
+                     <TableColumn fx:id="colDestaqueNoticia" prefWidth="80.0" text="Destaque" />
+                 </columns>
+                 <columnResizePolicy>
+                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                 </columnResizePolicy>
+                 <placeholder>
+                     <Label text="Nenhuma notícia cadastrada." />
+                 </placeholder>
+             </TableView>
+
+             <HBox fx:id="barraAcoesNoticias" alignment="CENTER_LEFT" spacing="10.0">
+                 <Label fx:id="lblTotalNoticias" styleClass="dica" text="Total: 0 notícia(s)" />
+                 <Region HBox.hgrow="ALWAYS" />
+                 <Button fx:id="btnNovaNoticia" onAction="#btnNovaNoticiaActionPerformed" styleClass="botao-primario" text="Nova notícia" />
+                 <Button fx:id="btnEditarNoticia" onAction="#btnEditarNoticiaActionPerformed" styleClass="botao-secundario" text="Editar" />
+                 <Button fx:id="btnExcluirNoticia" onAction="#btnExcluirNoticiaActionPerformed" styleClass="botao-perigo" text="Excluir" />
+             </HBox>
+
+             <Label fx:id="lblMensagemNoticias" styleClass="mensagem-erro" text="" wrapText="true" />
+         </VBox>
+     </Tab>
+
+     <!-- ================= ABA 3: CATEGORIAS ================= -->
+     <Tab fx:id="tabCategorias" text="Categorias">
+         <VBox fx:id="painelCategorias" spacing="12.0">
+             <padding>
+                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+             </padding>
+
+             <Label fx:id="lblTituloCategorias" styleClass="titulo-tela" text="Categorias" />
+             <Label fx:id="lblDicaCategorias" styleClass="dica" text="Inclua, edite ou exclua uma categoria." />
+
+             <GridPane fx:id="gridCategoria" hgap="12.0" vgap="10.0">
+                 <columnConstraints>
+                     <ColumnConstraints minWidth="140.0" prefWidth="160.0" />
+                     <ColumnConstraints hgrow="ALWAYS" />
+                 </columnConstraints>
+
+                 <Label styleClass="campo-rotulo" text="Nome" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                 <TextField fx:id="txtNomeCategoria" promptText="Nome da categoria" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                 <Label styleClass="campo-rotulo" text="Descrição" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                 <TextField fx:id="txtDescricaoCategoria" promptText="Descrição (opcional)" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+             </GridPane>
+
+             <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                 <Button fx:id="btnLimparCategoria" onAction="#btnLimparCategoriaActionPerformed" styleClass="botao-secundario" text="Limpar" />
+                 <Button fx:id="btnSalvarCategoria" onAction="#btnSalvarCategoriaActionPerformed" styleClass="botao-primario" text="Salvar categoria" />
+             </HBox>
+
+             <TableView fx:id="tblCategorias" VBox.vgrow="ALWAYS">
+                 <columns>
+                     <TableColumn fx:id="colIdCategoria" prefWidth="60.0" text="ID" />
+                     <TableColumn fx:id="colNomeCategoria" prefWidth="220.0" text="Nome" />
+                     <TableColumn fx:id="colDescricaoCategoria" prefWidth="420.0" text="Descrição" />
+                 </columns>
+                 <columnResizePolicy>
+                     <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                 </columnResizePolicy>
+                 <placeholder>
+                     <Label text="Nenhuma categoria cadastrada." />
+                 </placeholder>
+             </TableView>
+
+             <HBox fx:id="barraAcoesCategorias" alignment="CENTER_LEFT" spacing="10.0">
+                 <Label fx:id="lblTotalCategorias" styleClass="dica" text="Total: 0 categoria(s)" />
+                 <Region HBox.hgrow="ALWAYS" />
+                 <Button fx:id="btnEditarCategoria" onAction="#btnEditarCategoriaActionPerformed" styleClass="botao-secundario" text="Editar" />
+                 <Button fx:id="btnExcluirCategoria" onAction="#btnExcluirCategoriaActionPerformed" styleClass="botao-perigo" text="Excluir" />
+             </HBox>
+
+             <Label fx:id="lblMensagemCategoria" styleClass="mensagem-erro" text="" wrapText="true" />
+         </VBox>
+     </Tab>
+ </TabPane>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    VIEW - Edição dos dados do próprio usuário
+    Controller: inf.museu.modulo_noticias.Controller.EditarPerfilController
+    O perfil de acesso é apenas exibido (o próprio usuário não altera seu perfil).
+    Troca de senha: preencher senha atual + nova senha + confirmação; se os campos
+    de senha ficarem vazios, salvar somente nome/e-mail.
+-->
+<ScrollPane fx:id="painelEditarPerfil"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="inf.museu.modulo_noticias.Controller.EditarPerfilController"
+            fitToWidth="true" prefHeight="620.0" prefWidth="640.0"
+            stylesheets="@css/estilo.css" styleClass="raiz">
+
+    <VBox fx:id="cardEditarPerfil" styleClass="card" spacing="14.0">
+        <padding>
+            <Insets top="28.0" right="28.0" bottom="28.0" left="28.0"/>
+        </padding>
+
+        <Label fx:id="lblTituloPerfil" text="Meus dados" styleClass="titulo-tela"/>
+
+        <!-- Dados pessoais -->
+        <Label text="Dados pessoais" styleClass="secao-titulo"/>
+        <GridPane fx:id="gridDadosPerfil" hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="140.0" prefWidth="160.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Nome completo" styleClass="campo-rotulo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNomePerfil" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="E-mail" styleClass="campo-rotulo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtEmailPerfil" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Perfil de acesso" styleClass="campo-rotulo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="lblPerfilAtual" text="—" styleClass="badge-perfil" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Separator/>
+
+        <!-- Alteração de senha (opcional) -->
+        <Label text="Alterar senha (opcional)" styleClass="secao-titulo"/>
+        <GridPane fx:id="gridSenhaPerfil" hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="140.0" prefWidth="160.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Senha atual" styleClass="campo-rotulo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="pwdSenhaAtual" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nova senha" styleClass="campo-rotulo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="pwdNovaSenha" promptText="Mínimo de 8 caracteres" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Confirmar nova senha" styleClass="campo-rotulo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="pwdConfirmarNovaSenha" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Label fx:id="lblMensagemPerfil" text="" styleClass="mensagem-erro" wrapText="true"/>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Button fx:id="btnCancelarPerfil" onAction="#btnCancelarPerfilActionPerformed" text="Cancelar" styleClass="botao-secundario" cancelButton="true"/>
+            <Button fx:id="btnSalvarPerfil" onAction="#btnSalvarPerfilActionPerformed" text="Salvar alterações" styleClass="botao-primario" defaultButton="true"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

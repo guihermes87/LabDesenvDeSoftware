@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+
+<ScrollPane fx:id="painelCadastroUsuario"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="inf.museu.modulo_noticias.Controller.CadastroUsuarioController"
+            fitToWidth="true" prefHeight="600.0" prefWidth="640.0"
+            stylesheets="@css/estilo.css" styleClass="raiz">
+
+    <VBox fx:id="cardCadastroUsuario" styleClass="card" spacing="14.0">
+        <padding>
+            <Insets top="28.0" right="28.0" bottom="28.0" left="28.0"/>
+        </padding>
+
+        <Label fx:id="lblTituloCadastro" text="Cadastro de usuário" styleClass="titulo-tela"/>
+
+        <GridPane fx:id="gridCadastroUsuario" hgap="12.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="140.0" prefWidth="160.0"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Nome completo" styleClass="campo-rotulo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNome" promptText="Nome completo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="E-mail" styleClass="campo-rotulo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtEmail" promptText="seu@email.com" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Senha" styleClass="campo-rotulo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="pwdSenha" promptText="Mínimo de 8 caracteres" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Confirmar senha" styleClass="campo-rotulo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="pwdConfirmarSenha" promptText="Repita a senha" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Perfil de acesso" styleClass="campo-rotulo" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbPerfil" promptText="Selecione o perfil" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Administrador"/>
+                        <String fx:value="Editor"/>
+                        <String fx:value="Leitor"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="Situação" styleClass="campo-rotulo" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <CheckBox fx:id="chkAtivo" text="Usuário ativo" selected="true" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Label fx:id="lblRegrasSenha" text="A senha deve ter ao menos 8 caracteres, com letras e números." styleClass="dica" wrapText="true"/>
+        <Label fx:id="lblMensagemCadastro" text="" styleClass="mensagem-erro" wrapText="true"/>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Button fx:id="btnCancelarCadastro" onAction="#btnCancelarCadastroActionPerformed" text="Cancelar" styleClass="botao-secundario" cancelButton="true"/>
+            <Button fx:id="btnSalvarCadastro" onAction="#btnSalvarCadastroActionPerformed" text="Salvar" styleClass="botao-primario" defaultButton="true"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

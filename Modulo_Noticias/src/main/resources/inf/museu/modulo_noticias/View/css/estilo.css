@@ -1,0 +1,147 @@
+/* Estilo compartilhado das views do Módulo de Notícias */
+
+.raiz {
+    -fx-background-color: #f4f1ec;
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+}
+
+/* Barra superior com usuário logado */
+.barra-usuario {
+    -fx-background-color: #2f2a24;
+}
+.barra-usuario .label {
+    -fx-text-fill: #f4f1ec;
+}
+.titulo-app {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.badge-perfil {
+    -fx-background-color: #b5652b;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+    -fx-font-weight: bold;
+}
+
+.area-conteudo {
+    -fx-background-color: #f4f1ec;
+}
+
+/* Cartões / formulários */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2dcd2;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0, 0, 2);
+}
+.titulo-tela {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f2a24;
+}
+.secao-titulo {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5a5148;
+}
+.campo-rotulo {
+    -fx-text-fill: #5a5148;
+    -fx-font-weight: bold;
+}
+.dica {
+    -fx-text-fill: #8a8177;
+}
+
+/* Mensagens */
+.mensagem-erro {
+    -fx-text-fill: #b3261e;
+}
+.mensagem-sucesso {
+    -fx-text-fill: #2e7d32;
+}
+
+/* Botões */
+.botao-primario {
+    -fx-background-color: #b5652b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.botao-primario:hover { -fx-background-color: #9a531f; }
+
+.botao-secundario {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #2f2a24;
+    -fx-border-color: #cfc6b9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.botao-secundario:hover { -fx-background-color: #f0ebe3; }
+
+.botao-sucesso {
+    -fx-background-color: #2e7d32;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.botao-perigo {
+    -fx-background-color: #b3261e;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+/* Rodapé */
+.barra-status {
+    -fx-background-color: #e9e3da;
+}
+.barra-status .label {
+    -fx-text-fill: #5a5148;
+    -fx-font-size: 12px;
+}
+
+/* ===== Notícias e feed ===== */
+.moldura-imagem {
+    -fx-background-color: #ece6dc;
+    -fx-border-color: #d6cdbf;
+    -fx-border-style: dashed;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.noticia-titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2f2a24;
+}
+.noticia-resumo {
+    -fx-font-size: 15px;
+    -fx-font-style: italic;
+    -fx-text-fill: #5a5148;
+}
+.noticia-texto {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2f2a24;
+    -fx-line-spacing: 4px;
+}
+.badge-categoria {
+    -fx-background-color: #e9e3da;
+    -fx-text-fill: #5a5148;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+}
+.badge-destaque {
+    -fx-background-color: #d9a400;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 2 10 2 10;
+    -fx-font-weight: bold;
+}
+.lista-destaques {
+    -fx-border-color: #d9a400;
+    -fx-border-width: 2;
+}
