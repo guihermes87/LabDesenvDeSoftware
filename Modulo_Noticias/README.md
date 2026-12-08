@@ -8,7 +8,7 @@ Trabalho da disciplina de Ciência da Computação — UFN.
 
 - **Visitante:** abre o sistema, entra com e-mail e senha ou cria uma conta (sempre como Leitor).
 - **Login e perfis de acesso:** cada perfil vê apenas os menus permitidos.
-- **Cadastro de notícias:** título, resumo, texto, imagem de capa (URL), categoria, autor, data de publicação, situação (Rascunho, Publicada ou Arquivada) e destaque.
+- **Cadastro de notícias:** título, resumo, texto, imagem de capa (arquivo escolhido no computador), categoria, autor, data de publicação, situação (Rascunho, Publicada ou Arquivada) e destaque.
 - **Cadastro de categorias:** Exposições, Eventos, Acervo, Comunidade e Oficinas (e outras que a equipe criar).
 - **Feed:** lista só as notícias publicadas, com as de destaque primeiro; busca por título e categoria; leitura completa com imagem.
 - **Usuários:** cadastro, edição, ativação/desativação e busca (Administrador); "Meus dados" com troca de senha (todos).

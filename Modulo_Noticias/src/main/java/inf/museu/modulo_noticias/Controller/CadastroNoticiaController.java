@@ -10,6 +10,8 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.FileChooser;
+import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -21,6 +23,7 @@ public class CadastroNoticiaController {
 
     private int idNoticia = 0;
     private int idCategoria = 0;
+    private String caminhoImagem = "";   // caminho do arquivo da capa escolhido no computador
 
     @FXML
     private void initialize() {
@@ -53,7 +56,6 @@ public class CadastroNoticiaController {
         String titulo = txtTituloNoticia.getText().trim();
         String resumo = txtResumoNoticia.getText().trim();
         String texto = txtTextoNoticia.getText().trim();
-        String urlImagem = txtUrlImagem.getText().trim();
         Categoria categoria = cbCategoriaNoticia.getValue();
         String autor = txtAutorNoticia.getText().trim();
         LocalDate dataPublicacao = dpDataPublicacao.getValue();
@@ -92,9 +94,8 @@ public class CadastroNoticiaController {
             txtTextoNoticia.requestFocus();
             return;
         }
-        if (urlImagem.length() > 255) {
-            new Alert(Alert.AlertType.WARNING, "A URL da imagem pode ter no máximo 255 caracteres.").showAndWait();
-            txtUrlImagem.requestFocus();
+        if (caminhoImagem.length() > 255) {
+            new Alert(Alert.AlertType.WARNING, "O caminho da imagem pode ter no máximo 255 caracteres.\nEscolha um arquivo em uma pasta mais próxima.").showAndWait();
             return;
         }
         if (categoria == null) {
@@ -117,10 +118,10 @@ public class CadastroNoticiaController {
         n.setResumo(resumo);
         n.setTexto(texto);
 
-        if (urlImagem.isEmpty()) {
+        if (caminhoImagem.isEmpty()) {
             n.setImagemCapa(null);
         } else {
-            n.setImagemCapa(urlImagem);
+            n.setImagemCapa(caminhoImagem);
         }
         n.setCategoria(categoria);
         if (autor.isEmpty()) {
@@ -156,32 +157,38 @@ public class CadastroNoticiaController {
     }
 
     @FXML
-    private void btnCarregarImagemActionPerformed(ActionEvent evt) {
+    private void btnEscolherImagemActionPerformed(ActionEvent evt) {
 
-        String url = txtUrlImagem.getText().trim();
+        // abre a janela de arquivos do computador
 
-        if (url.isEmpty()) {
-            new Alert(Alert.AlertType.WARNING, "Cole a URL da imagem.").showAndWait();
-            txtUrlImagem.requestFocus();
-            return;
+        FileChooser seletor = new FileChooser();
+        seletor.setTitle("Escolher imagem de capa");
+        seletor.getExtensionFilters().add(
+                new FileChooser.ExtensionFilter("Imagens", "*.png", "*.jpg", "*.jpeg", "*.gif"));
+
+        File arquivo = seletor.showOpenDialog(btnEscolherImagem.getScene().getWindow());
+
+        if (arquivo != null) {
+            caminhoImagem = arquivo.toURI().toString();   // ex.: file:/Users/.../foto.jpg
+            mostrarImagem();
         }
+    }
 
-        try {
-            Image imagem = new Image(url);   // baixa a imagem do endereço
+    /** Mostra no quadro a imagem que está em caminhoImagem. */
 
-            if (imagem.isError()) {          // imagem válida
-                throw new IllegalArgumentException();
-            }
+    private void mostrarImagem() {
+        Image imagem = new Image(caminhoImagem);
 
-            imgCapaNoticia.setImage(imagem); // mostra a imagem no quadro
-            lblSemImagem.setVisible(false);
-            lblArquivoImagem.setText("Imagem carregada");
-
-        } catch (IllegalArgumentException ex) {   // URL inválida ou imagem não encontrada
+        if (imagem.isError()) {
+            caminhoImagem = "";
             imgCapaNoticia.setImage(null);
             lblSemImagem.setVisible(true);
             lblArquivoImagem.setText("Nenhuma imagem carregada");
-            new Alert(Alert.AlertType.WARNING, "Não foi possível carregar a imagem.\nConfira se a URL está correta.").showAndWait();
+            new Alert(Alert.AlertType.WARNING, "Não foi possível abrir a imagem.").showAndWait();
+        } else {
+            imgCapaNoticia.setImage(imagem);
+            lblSemImagem.setVisible(false);
+            lblArquivoImagem.setText(new File(java.net.URI.create(caminhoImagem).getPath()).getName());   // nome do arquivo
         }
     }
 
@@ -226,9 +233,9 @@ public class CadastroNoticiaController {
 
         chkDestaqueNoticia.setSelected(n.isDestaque());
 
-        if (n.getImagemCapa() != null) {
-            txtUrlImagem.setText(n.getImagemCapa());
-            btnCarregarImagemActionPerformed(null);   // mostra a imagem salva
+        if (n.getImagemCapa() != null && !n.getImagemCapa().isEmpty()) {
+            caminhoImagem = n.getImagemCapa();
+            mostrarImagem();   // mostra a imagem salva
         }
 
         lblTituloCadastroNoticia.setText("Editar notícia #" + n.getId());
@@ -369,7 +376,7 @@ public class CadastroNoticiaController {
         txtTituloNoticia.setText("");
         txtResumoNoticia.setText("");
         txtTextoNoticia.setText("");
-        txtUrlImagem.setText("");
+        caminhoImagem = "";
         imgCapaNoticia.setImage(null);
         lblSemImagem.setVisible(true);
         lblArquivoImagem.setText("Nenhuma imagem carregada");
@@ -400,7 +407,7 @@ public class CadastroNoticiaController {
     @FXML private TextArea txtTextoNoticia;
     @FXML private ImageView imgCapaNoticia;
     @FXML private Label lblSemImagem;
-    @FXML private TextField txtUrlImagem;
+    @FXML private Button btnEscolherImagem;
     @FXML private Label lblArquivoImagem;
     @FXML private ComboBox<Categoria> cbCategoriaNoticia;
     @FXML private TextField txtAutorNoticia;

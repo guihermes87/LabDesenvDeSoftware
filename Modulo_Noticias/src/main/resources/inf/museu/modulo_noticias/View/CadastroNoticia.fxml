@@ -70,8 +70,7 @@
                              <ImageView fx:id="imgCapaNoticia" fitHeight="135.0" fitWidth="240.0" preserveRatio="true" />
                          </StackPane>
                          <VBox spacing="8.0" HBox.hgrow="ALWAYS">
-                             <TextField fx:id="txtUrlImagem" promptText="Cole a URL da imagem (https://...)" />
-                             <Button fx:id="btnCarregarImagem" onAction="#btnCarregarImagemActionPerformed" styleClass="botao-secundario" text="Carregar" />
+                             <Button fx:id="btnEscolherImagem" onAction="#btnEscolherImagemActionPerformed" styleClass="botao-secundario" text="Escolher arquivo" />
                              <Label fx:id="lblArquivoImagem" styleClass="dica" text="Nenhuma imagem carregada" wrapText="true" />
                          </VBox>
                      </HBox>
