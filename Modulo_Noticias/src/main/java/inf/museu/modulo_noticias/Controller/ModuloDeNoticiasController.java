@@ -16,6 +16,8 @@ import java.io.IOException;
 
 public class ModuloDeNoticiasController {
 
+
+    // if parq o controle do acesso, separa visitante, editor e adm.
     @FXML
     private void initialize() {
 
@@ -77,6 +79,7 @@ public class ModuloDeNoticiasController {
         }
     }
 
+    // abrir tela e abrir notícias de cada botão do menu.
 
     @FXML
     private void btnAbrirFeedActionPerformed(ActionEvent evt) {
