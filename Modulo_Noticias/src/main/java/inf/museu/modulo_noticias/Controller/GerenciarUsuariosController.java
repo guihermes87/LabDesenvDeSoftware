@@ -119,6 +119,7 @@ public class GerenciarUsuariosController {
             if (usuarioDAO.editar(u)) {
                 new Alert(Alert.AlertType.INFORMATION, "Usuário desativado com sucesso").showAndWait();
                 preencheTabelaUsuarios(usuarioDAO.getUsuarios());
+
             } else {
                 new Alert(Alert.AlertType.ERROR, "Erro ao desativar o usuário.").showAndWait();
             }
@@ -129,6 +130,7 @@ public class GerenciarUsuariosController {
 
     public void preencheTabelaUsuarios(List<Usuario> listaUsuarios) {
         tblUsuarios.setItems(FXCollections.observableArrayList(listaUsuarios));
+        tblUsuarios.refresh();   // redesenha as linhas com os dados novos
         lblTotalUsuarios.setText("Total: " + listaUsuarios.size() + " usuário(s)");
     }
 
