@@ -104,6 +104,9 @@ public class Noticia {
 
     @Override
     public String toString() {
+        if (destaque) {
+            return "★ " + titulo;   // destaque aparece com estrela no feed
+        }
         return titulo;   // o ListView do feed mostra o título
     }
 }

@@ -21,6 +21,7 @@ public class GerenciarUsuariosController {
 
     @FXML
     private void initialize() {
+
         // Tabela recebe get do usuario
         colIdUsuario.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNomeUsuario.setCellValueFactory(new PropertyValueFactory<>("nome"));
@@ -39,6 +40,7 @@ public class GerenciarUsuariosController {
 
         String nome = txtBuscaUsuario.getText().trim();
         String perfil = cbFiltroPerfil.getValue();
+
         if (perfil == null || perfil.equals("Todos")) {
             perfil = "";
         }
@@ -129,6 +131,7 @@ public class GerenciarUsuariosController {
     // Coloca a lista na tabela
 
     public void preencheTabelaUsuarios(List<Usuario> listaUsuarios) {
+
         tblUsuarios.setItems(FXCollections.observableArrayList(listaUsuarios));
         tblUsuarios.refresh();   // redesenha as linhas com os dados novos
         lblTotalUsuarios.setText("Total: " + listaUsuarios.size() + " usuário(s)");

@@ -22,11 +22,13 @@ public class NoticiaDAO {
         this.conn = this.conexao.getConexao();
     }
 
-    // Busca as notícias junto com o nome da categoria (JOIN pela coluna categoria_id)
+    // Busca as notícias junto com o nome da categoria
+
     private static final String SELECT = "SELECT n.*, c.nome AS categoria_nome, c.descricao AS categoria_descricao "
             + "FROM noticia n JOIN categoria c ON c.id = n.categoria_id ";
 
-    /** Filtro da aba Notícias cadastradas. situacao = "" traz todas (igual ao getPessoasNome). */
+    // ** Filtro pela situação
+
     public List<Noticia> getNoticiasSituacao(String situacao) {
 
         String sql = SELECT + "WHERE n.situacao LIKE ? ORDER BY n.id DESC";
@@ -57,7 +59,7 @@ public class NoticiaDAO {
 
     }
 
-    /*Feed publicadas */
+    //feed
 
     public List<Noticia> getNoticiasPublicadas() {
 
@@ -89,7 +91,8 @@ public class NoticiaDAO {
 
     }
 
-    /** Busca do Feed: só publicadas. titulo = "" e categoria = "" trazem todas (igual ao getPessoasNome). */
+    //** Busca do Feed: só publicadas
+
     public List<Noticia> getNoticiasTitulo(String titulo, String categoria) {
 
         String sql = SELECT + "WHERE n.situacao = ? AND n.titulo LIKE ? AND c.nome LIKE ? "
@@ -198,7 +201,8 @@ public class NoticiaDAO {
 
     }
 
-    /** Monta o objeto Noticia */
+    // Monta o objeto
+
     private Noticia montarNoticia(ResultSet rs) throws SQLException {
         Categoria c = new Categoria();
         c.setId(rs.getInt("categoria_id"));

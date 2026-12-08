@@ -67,7 +67,7 @@ public class ModuloDeNoticiasController {
         }
     }
 
-    //** Abre a tela de notícias
+    //** Abre a tela de notícias deslogado
 
     private void abrirAbaNoticias(int aba, String titulo) {
         Parent tela = abrirTela("CadastroNoticia.fxml", titulo);

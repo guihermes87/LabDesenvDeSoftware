@@ -23,7 +23,7 @@ public class CadastroNoticiaController {
 
     private int idNoticia = 0;
     private int idCategoria = 0;
-    private String caminhoImagem = "";   // caminho do arquivo da capa escolhido no computador
+    private String caminhoImagem = "";   // caminho do arquivo da capa
 
     @FXML
     private void initialize() {

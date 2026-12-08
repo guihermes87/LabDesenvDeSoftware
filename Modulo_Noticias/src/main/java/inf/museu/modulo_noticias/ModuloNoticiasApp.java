@@ -6,10 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-/**
- * Abre o sistema na tela do Módulo de Notícias (sem ninguém logado).
- * Para rodar no IntelliJ, execute a classe Launcher.
- */
+
 public class ModuloNoticiasApp extends Application {
 
     @Override

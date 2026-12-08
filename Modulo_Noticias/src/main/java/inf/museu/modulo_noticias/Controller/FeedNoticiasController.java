@@ -15,8 +15,13 @@ import java.util.List;
 
 public class FeedNoticiasController {
 
+    //para pegar do banco
+
     private final NoticiaDAO noticiaDAO = new NoticiaDAO();
     private final CategoriaDAO categoriaDAO = new CategoriaDAO();
+
+
+    //ajustar a data
 
     private final DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -24,23 +29,9 @@ public class FeedNoticiasController {
     @FXML
     public void initialize() {
 
+        //mostra as categorias para consulta.
+
         cbFiltroCategoriaFeed.getItems().setAll(categoriaDAO.getCategorias());
-
-        // a notícia em destaque
-
-        lstNoticiasFeed.setCellFactory(lista -> new ListCell<Noticia>() {
-            @Override
-            protected void updateItem(Noticia n, boolean vazio) {
-                super.updateItem(n, vazio);
-                if (vazio || n == null) {
-                    setText(null);
-                } else if (n.isDestaque()) {
-                    setText("★ " + n.getTitulo());
-                } else {
-                    setText(n.getTitulo());
-                }
-            }
-        });
 
         // ao clicar numa notícia da lista, mostra ela completa à direita
 
@@ -61,6 +52,7 @@ public class FeedNoticiasController {
         String categoria = "";   // todas
 
         //categoria escolhida
+
         if (cbFiltroCategoriaFeed.getValue() != null) {
             categoria = cbFiltroCategoriaFeed.getValue().getNome();
         }
@@ -77,6 +69,7 @@ public class FeedNoticiasController {
 
     @FXML
     private void btnLimparFiltrosFeedActionPerformed(ActionEvent evt) {
+
         txtBuscaFeed.clear();
         cbFiltroCategoriaFeed.setValue(null);
         preencheListaFeed(noticiaDAO.getNoticiasPublicadas());
@@ -85,17 +78,20 @@ public class FeedNoticiasController {
 
     @FXML
     private void btnFecharNoticiaActionPerformed(ActionEvent evt) {
+
         lstNoticiasFeed.getSelectionModel().clearSelection();
         limparDetalhe();
     }
 
     //Noticias na lista
     private void preencheListaFeed(List<Noticia> noticias) {
+
         lstNoticiasFeed.getItems().setAll(noticias);
         lblTotalFeed.setText(noticias.size() + " notícia(s)");
     }
 
     // Mostra a notícia
+
     private void mostrarNoticia(Noticia n) {
 
         lblTituloDetalhe.setText(n.getTitulo());
@@ -114,6 +110,7 @@ public class FeedNoticiasController {
     }
 
     // Limpa o painel
+
     private void limparDetalhe() {
         lblTituloDetalhe.setText("Selecione uma notícia para ler");
         lblDestaqueDetalhe.setVisible(false);

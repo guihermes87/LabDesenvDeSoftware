@@ -16,19 +16,21 @@ public class CadastroUsuarioController {
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     // gera e confere o hash BCrypt da senha (Spring Security Crypto)
+
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    // true quando a tela foi aberta pelo "Criar conta" (ninguém logado)
+    // true quando a tela foi aberta pelo "Criar conta"
     private boolean cadastroPublico = false;
 
     // 0 usuário novo
     private int idUsuario = 0;
 
-    // hash atual, mantido quando a senha fica em branco na edição
+    // hash atual, mantido quando a senha fica em branco
     private String senhaGuardada;
 
     @FXML
     public void initialize() {
+
         if (Sessao.usuarioLogado == null) {
             cadastroPublico = true;
             lblTituloCadastro.setText("Criar conta");
@@ -43,6 +45,7 @@ public class CadastroUsuarioController {
     // Tela do Gerenciar usuários: preenche a tela com o usuário
 
     public void carregarUsuario(Usuario u) {
+
         idUsuario = u.getId();
         senhaGuardada = u.getSenha();
 
@@ -56,11 +59,8 @@ public class CadastroUsuarioController {
 
     @FXML
     private void btnCancelarCadastroActionPerformed(ActionEvent evt) {
-        if (cadastroPublico || idUsuario != 0) {
-            fecharJanela();
-        } else {
-            limparCadastro();
-        }
+
+        limparCadastro();
     }
 
     @FXML
@@ -89,6 +89,7 @@ public class CadastroUsuarioController {
             txtEmail.requestFocus();
             return;
         }
+
         // senha em branco = mantém a atual (não valida)
 
         if (idUsuario == 0 || !senha.isEmpty()) {
@@ -165,6 +166,7 @@ public class CadastroUsuarioController {
     }
 
     // Fecha a janela
+
     private void fecharJanela() {
         Stage janela = (Stage) btnSalvarCadastro.getScene().getWindow();
         janela.close();

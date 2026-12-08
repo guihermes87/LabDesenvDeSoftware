@@ -22,7 +22,6 @@ public class LoginController {
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
 
-
     @FXML
     private void btnEntrarActionPerformed(ActionEvent evt) {
 
@@ -90,13 +89,13 @@ public class LoginController {
     @FXML
     private void btnVoltarActionPerformed(ActionEvent evt) {
         // volta para o Módulo de Notícias como visitante
+
         try {
             Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/ModuloDeNoticias.fxml"));
             Stage novaJanela = new Stage();
             novaJanela.setTitle("Museu Treze de Maio - Módulo de Notícias");
             novaJanela.setScene(new Scene(tela, 1280, 800));
             novaJanela.show();
-
             Stage janelaAtual = (Stage) btnEntrar.getScene().getWindow();
             janelaAtual.close();   // fecha o Login
         } catch (Exception ex) {

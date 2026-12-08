@@ -15,17 +15,14 @@ public class EditarPerfilController {
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     // gera e confere o hash BCrypt da senha
+
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
 
 
     @FXML
     private void initialize() {
-        if (Sessao.usuarioLogado == null) {
-            lblMensagemPerfil.setText("Nenhum usuário logado. Entre no sistema pelo Login.");
-            btnSalvarPerfil.setDisable(true);
-            return;
-        }
+
         preencherFormulario();
     }
 
@@ -73,6 +70,7 @@ public class EditarPerfilController {
         }
 
         // Troca de senha
+
         String senhaFinal = logado.getSenha();
         if (!senhaAtual.isEmpty() || !novaSenha.isEmpty() || !confirmarSenha.isEmpty()) {
 
@@ -100,6 +98,7 @@ public class EditarPerfilController {
         }
 
         // Montar o objeto
+
         Usuario u = new Usuario();
         u.setId(logado.getId());
         u.setNome(nome);
@@ -121,9 +120,11 @@ public class EditarPerfilController {
         }
     }
 
-    /** Mostra os dados do usuário logado e limpa os campos de senha. */
+    // Mostra os dados do usuário logado
+
     private void preencherFormulario() {
         Usuario logado = Sessao.usuarioLogado;
+
         txtNomePerfil.setText(logado.getNome());
         txtEmailPerfil.setText(logado.getEmail());
         lblPerfilAtual.setText(logado.getPerfil());
