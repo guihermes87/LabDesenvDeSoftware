@@ -15,7 +15,7 @@ public class EditarPerfilController {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    // gera e confere o hash BCrypt da senha (Spring Security Crypto)
+    // gera e confere o hash BCrypt da senha
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
 
@@ -55,13 +55,16 @@ public class EditarPerfilController {
             txtEmailPerfil.requestFocus();
             return;
         }
+
+        //Para invalidar o e-mail
+
         if (!email.contains("@") || !email.contains(".")) {
             Mensagem.showMessageDialog(null, "Informe um e-mail válido.", "Atenção", Mensagem.WARNING_MESSAGE);
             txtEmailPerfil.requestFocus();
             return;
         }
 
-
+        // se já existir no BD
         Usuario donoDoEmail = usuarioDAO.getUsuarioEmail(email);
         if (donoDoEmail != null && !donoDoEmail.getId().equals(logado.getId())) {
             Mensagem.showMessageDialog(null, "Já existe outro usuário com este e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);

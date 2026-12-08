@@ -345,7 +345,7 @@ public class CadastroNoticiaController {
 
 
 
-    /** Busca as notícias no banco */
+    //Busca as notícias no banco
 
     public void preencheTabelaNoticias() {
         String situacao = cbFiltroSituacaoNoticia.getValue();
@@ -358,7 +358,7 @@ public class CadastroNoticiaController {
         lblTotalNoticias.setText("Total: " + listaNoticias.size() + " notícia(s)");
     }
 
-    /** Busca as categorias no banco e mostra na tabela e no combo da notícia. */
+    // Busca as categorias no banco
     public void preencheTabelaCategorias() {
         List<Categoria> listaCategorias = cDAO.getCategorias();
         tblCategorias.setItems(FXCollections.observableArrayList(listaCategorias));
@@ -412,8 +412,6 @@ public class CadastroNoticiaController {
     @FXML private RadioButton rdoArquivada;
     @FXML private CheckBox chkDestaqueNoticia;
     @FXML private Button btnSalvarNoticia;
-
-
     @FXML private ComboBox<String> cbFiltroSituacaoNoticia;
     @FXML private TableView<Noticia> tblNoticias;
     @FXML private TableColumn<Noticia, Integer> colIdNoticia;
@@ -424,8 +422,6 @@ public class CadastroNoticiaController {
     @FXML private TableColumn<Noticia, String> colSituacaoNoticia;
     @FXML private TableColumn<Noticia, String> colDestaqueNoticia;
     @FXML private Label lblTotalNoticias;
-
-
     @FXML private TextField txtNomeCategoria;
     @FXML private TextField txtDescricaoCategoria;
     @FXML private Button btnSalvarCategoria;

@@ -51,19 +51,16 @@ public class LoginController {
             pwdSenhaLogin.requestFocus();
             return;
         }
-        if (!usuario.isAtivo()) {
-            Mensagem.showMessageDialog(null, "Usuário desativado. Procure a equipe do museu.", "Atenção", Mensagem.WARNING_MESSAGE);
-            return;
-        }
 
-        // Guarda quem entrou e abre o Módulo de Notícias com os menus do perfil
+
+        // Guarda quem entrou e abre o Módulo de Notícias
         Sessao.usuarioLogado = usuario;
 
         try {
             Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/ModuloDeNoticias.fxml"));
             Stage novaJanela = new Stage();
             novaJanela.setTitle("Museu Treze de Maio - Módulo de Notícias");
-            novaJanela.setScene(new Scene(tela, 1100, 720));
+            novaJanela.setScene(new Scene(tela, 1280, 800));
             novaJanela.show();
 
             Stage janelaAtual = (Stage) btnEntrar.getScene().getWindow();
@@ -95,7 +92,7 @@ public class LoginController {
             Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/ModuloDeNoticias.fxml"));
             Stage novaJanela = new Stage();
             novaJanela.setTitle("Museu Treze de Maio - Módulo de Notícias");
-            novaJanela.setScene(new Scene(tela, 1100, 720));
+            novaJanela.setScene(new Scene(tela, 1280, 800));
             novaJanela.show();
 
             Stage janelaAtual = (Stage) btnEntrar.getScene().getWindow();

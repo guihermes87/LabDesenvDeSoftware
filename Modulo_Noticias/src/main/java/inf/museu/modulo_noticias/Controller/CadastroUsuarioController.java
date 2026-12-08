@@ -11,13 +11,7 @@ import javafx.scene.control.*;
 
 import inf.museu.modulo_noticias.Mensagem;
 
-/**
- * Tela CadastroUsuario.fxml - Cadastro de usuário (nome, e-mail, senha e perfil de acesso).
- * Administrador logado: escolhe o perfil e se está ativo.
- * Sem ninguém logado ("Criar conta" do Login): a conta é sempre Leitor e ativa.
- *
- * O acesso ao banco é feito pelos DAOs (JDBC com PreparedStatement).
- */
+
 public class CadastroUsuarioController {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
@@ -28,8 +22,11 @@ public class CadastroUsuarioController {
     // true quando a tela foi aberta pelo "Criar conta" (ninguém logado)
     private boolean cadastroPublico = false;
 
-    private int idUsuario = 0;        // 0 = usuário novo; outro valor = id do usuário em edição
-    private String senhaGuardada;     // hash atual, mantido quando a senha fica em branco na edição
+    // 0 usuário novo
+    private int idUsuario = 0;
+
+    // hash atual, mantido quando a senha fica em branco na edição
+    private String senhaGuardada;
 
     @FXML
     public void initialize() {
@@ -44,7 +41,8 @@ public class CadastroUsuarioController {
     }
 
 
-    /** Chamado pelo Gerenciar usuários: preenche a tela com o usuário escolhido na tabela. */
+    // Tela do Gerenciar usuários: preenche a tela com o usuário
+
     public void carregarUsuario(Usuario u) {
         idUsuario = u.getId();
         senhaGuardada = u.getSenha();
@@ -93,7 +91,8 @@ public class CadastroUsuarioController {
             txtEmail.requestFocus();
             return;
         }
-        // Na edição, senha em branco = mantém a atual (não valida)
+        // senha em branco = mantém a atual (não valida)
+
         if (idUsuario == 0 || !senha.isEmpty()) {
             if (senha.length() < 8) {
                 Mensagem.showMessageDialog(null, "A senha deve ter ao menos 8 caracteres.", "Atenção", Mensagem.WARNING_MESSAGE);
@@ -117,7 +116,8 @@ public class CadastroUsuarioController {
             return;
         }
 
-        // e-mail já usado por OUTRO usuário (na edição, o próprio e-mail pode continuar)
+        // e-mail já usado por OUTRO usuário
+
         Usuario existente = usuarioDAO.getUsuarioEmail(email);
         if (existente != null && existente.getId() != idUsuario) {
             Mensagem.showMessageDialog(null, "Já existe um usuário com este e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);
@@ -126,6 +126,7 @@ public class CadastroUsuarioController {
         }
 
         // Montar o objeto
+
         Usuario usuario = new Usuario();
         usuario.setNome(nome);
         usuario.setEmail(email);
@@ -138,7 +139,8 @@ public class CadastroUsuarioController {
             usuario.setSenha(encoder.encode(senha));    // grava o hash, nunca a senha digitada
         }
 
-        // Gravar no banco: inserir (novo) ou editar (id preenchido)
+        // Gravar no banco
+
         boolean salvou;
         if (idUsuario == 0) {
             salvou = usuarioDAO.inserir(usuario);
@@ -163,13 +165,13 @@ public class CadastroUsuarioController {
         }
     }
 
-    /** Fecha a janela (Criar conta ou Editar usuário) e volta para a tela que ficou aberta atrás. */
+    // Fecha a janela
     private void fecharJanela() {
         Stage janela = (Stage) btnSalvarCadastro.getScene().getWindow();
         janela.close();
     }
 
-    /** Limpa o formulário */
+
     private void limparCadastro() {
         txtNome.clear();
         txtEmail.clear();

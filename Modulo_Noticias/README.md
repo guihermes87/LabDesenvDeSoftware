@@ -65,4 +65,4 @@ A pasta `docs/` contém a Especificação de Requisitos (ERS), o modelo do banco
 ## Integrantes
 
 - Guilherme Bacin Hermes
-- Maria Antonia
+- Maria Antônia Espinosa Woltmann

@@ -17,7 +17,7 @@ public class ModuloNoticiasApp extends Application {
         Parent tela = FXMLLoader.load(ModuloNoticiasApp.class.getResource("/inf/museu/modulo_noticias/View/ModuloDeNoticias.fxml"));
 
         stage.setTitle("Museu Treze de Maio - Módulo de Notícias");
-        stage.setScene(new Scene(tela, 1100, 720));
+        stage.setScene(new Scene(tela, 1280, 800));
         stage.show();
     }
 }

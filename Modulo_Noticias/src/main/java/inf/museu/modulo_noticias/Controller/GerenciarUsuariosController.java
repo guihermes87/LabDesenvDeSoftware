@@ -1,9 +1,7 @@
 package inf.museu.modulo_noticias.Controller;
-
 import inf.museu.modulo_noticias.Model.Usuario;
 import inf.museu.modulo_noticias.DAO.UsuarioDAO;
 import inf.museu.modulo_noticias.Mensagem;
-import inf.museu.modulo_noticias.Sessao;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,12 +14,7 @@ import javafx.stage.Stage;
 
 import java.util.List;
 
-/**
- * Tela GerenciarUsuarios.fxml - Gerenciamento de usuários (somente ADMINISTRADOR):
- * lista, busca, novo, edição, ativar e desativar.
- *
- * O acesso ao banco é feito pelos DAOs (JDBC com PreparedStatement).
- */
+
 public class GerenciarUsuariosController {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
@@ -29,7 +22,7 @@ public class GerenciarUsuariosController {
 
     @FXML
     private void initialize() {
-        // Tabela: cada coluna recebe o nome do atributo (get) do Usuario
+        // Tabela recebe get do usuario
         colIdUsuario.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNomeUsuario.setCellValueFactory(new PropertyValueFactory<>("nome"));
         colEmailUsuario.setCellValueFactory(new PropertyValueFactory<>("email"));
@@ -118,14 +111,6 @@ public class GerenciarUsuariosController {
             Mensagem.showMessageDialog(null, "Selecione um usuário na tabela.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
             return;
         }
-        if (!u.isAtivo()) {
-            Mensagem.showMessageDialog(null, "Este usuário já está inativo.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
-            return;
-        }
-        if (Sessao.usuarioLogado != null && u.getId().equals(Sessao.usuarioLogado.getId())) {
-            Mensagem.showMessageDialog(null, "Você não pode desativar o próprio usuário.", "Atenção", Mensagem.WARNING_MESSAGE);
-            return;
-        }
 
         int resposta = Mensagem.showConfirmDialog(null, "Deseja realmente desativar " + u.getNome() + "?", "Desativar", Mensagem.YES_NO_OPTION);
 
@@ -141,17 +126,15 @@ public class GerenciarUsuariosController {
         }
     }
 
-    /** Coloca a lista na tabela e atualiza o total. */
+    // Coloca a lista na tabela
+
     public void preencheTabelaUsuarios(List<Usuario> listaUsuarios) {
         tblUsuarios.setItems(FXCollections.observableArrayList(listaUsuarios));
         lblTotalUsuarios.setText("Total: " + listaUsuarios.size() + " usuário(s)");
     }
 
-    /**
-     * Abre a tela CadastroUsuario.fxml numa janela separada.
-     * usuario == null: cadastro novo | usuario preenchido: edição desse usuário.
-     * Quando a janela fecha, a tabela é atualizada.
-     */
+    //abrir cadastro tela
+
     private void abrirCadastro(Usuario usuario) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/inf/museu/modulo_noticias/View/CadastroUsuario.fxml"));
@@ -177,9 +160,6 @@ public class GerenciarUsuariosController {
         }
     }
 
-    // =====================================================================
-    // Declaração dos componentes da tela (GerenciarUsuarios.fxml)
-    // =====================================================================
     @FXML private Label lblTituloGerenciarUsuarios;
     @FXML private TextField txtBuscaUsuario;
     @FXML private ComboBox<String> cbFiltroPerfil;
@@ -198,5 +178,5 @@ public class GerenciarUsuariosController {
     @FXML private Button btnAtivarUsuario;
     @FXML private Button btnDesativarUsuario;
     @FXML private Label lblMensagemUsuarios;
-    // Fim da declaração dos componentes
+
 }

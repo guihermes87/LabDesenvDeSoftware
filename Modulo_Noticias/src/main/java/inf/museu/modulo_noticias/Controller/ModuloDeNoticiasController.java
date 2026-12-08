@@ -11,21 +11,15 @@ import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
 import inf.museu.modulo_noticias.Mensagem;
 import java.io.IOException;
 
-/**
- * Tela ModuloDeNoticias.fxml - Janela principal: menu, usuário logado e área onde as outras telas são abertas.
- *
- * Os menus aparecem de acordo com o perfil do usuário logado (Sessao.usuarioLogado):
- *   Visitante (ninguém logado): nenhum menu, só o botão Entrar
- *   Início e Minha conta: todos | Notícias: Editor e Administrador | Administração: só Administrador
- */
+
 public class ModuloDeNoticiasController {
 
     @FXML
     private void initialize() {
+
         Usuario u = Sessao.usuarioLogado;
 
         if (u == null) {
@@ -44,6 +38,7 @@ public class ModuloDeNoticiasController {
         lblPerfilLogado.setText(u.getPerfil());
 
         // Notícias: Editor e Administrador
+
         if (u.getPerfil().equals("Editor") || u.getPerfil().equals("Administrador")) {
             menuNoticias.setVisible(true);
         } else {
@@ -51,6 +46,7 @@ public class ModuloDeNoticiasController {
         }
 
         // Administração: só Administrador
+
         if (u.getPerfil().equals("Administrador")) {
             menuAdministracao.setVisible(true);
         } else {
@@ -58,9 +54,31 @@ public class ModuloDeNoticiasController {
         }
     }
 
-    // =====================================================================
-    // Eventos do menu
-    // =====================================================================
+    // Carrega uma tela (arquivo .fxml da pasta View)
+
+    private Parent abrirTela(String arquivo, String titulo) {
+        try {
+            Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/" + arquivo));
+            areaConteudo.getChildren().setAll(tela);   // tira a tela anterior e coloca a nova
+            lblStatus.setText(titulo);
+            return tela;
+        } catch (IOException ex) {
+            Mensagem.showMessageDialog(null, "Erro ao abrir a tela " + arquivo + ":\n" + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+            return null;
+        }
+    }
+
+    //** Abre a tela de notícias
+
+    private void abrirAbaNoticias(int aba, String titulo) {
+        Parent tela = abrirTela("CadastroNoticia.fxml", titulo);
+        if (tela != null) {
+            TabPane abas = (TabPane) tela;   // tabela de noticia
+            abas.getSelectionModel().select(aba);
+        }
+    }
+
+
     @FXML
     private void btnAbrirFeedActionPerformed(ActionEvent evt) {
         abrirTela("FeedNoticias.fxml", "Feed de notícias");
@@ -68,16 +86,19 @@ public class ModuloDeNoticiasController {
 
     @FXML
     private void btnAbrirCadastrarNoticiaActionPerformed(ActionEvent evt) {
+
         abrirAbaNoticias(0, "Cadastrar notícia");       // aba Notícia
     }
 
     @FXML
     private void btnAbrirGerenciarNoticiasActionPerformed(ActionEvent evt) {
+
         abrirAbaNoticias(1, "Gerenciar notícias");      // aba Notícias cadastradas
     }
 
     @FXML
     private void btnAbrirCadastrarUsuarioActionPerformed(ActionEvent evt) {
+
         abrirTela("CadastroUsuario.fxml", "Cadastrar usuário");
     }
 
@@ -88,11 +109,13 @@ public class ModuloDeNoticiasController {
 
     @FXML
     private void btnAbrirGerenciarCategoriasActionPerformed(ActionEvent evt) {
+
         abrirAbaNoticias(2, "Gerenciar categorias");    // aba Categorias
     }
 
     @FXML
     private void btnAbrirEditarPerfilActionPerformed(ActionEvent evt) {
+
         abrirTela("EditarPerfil.fxml", "Editar meus dados");
     }
 
@@ -100,7 +123,9 @@ public class ModuloDeNoticiasController {
     private void btnLogoutActionPerformed(ActionEvent evt) {
 
         if (Sessao.usuarioLogado == null) {   // visitante: o botão é "Entrar"
+
             // abre a janela de Login e fecha esta
+
             try {
                 Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/Login.fxml"));
                 Stage novaJanela = new Stage();
@@ -126,7 +151,7 @@ public class ModuloDeNoticiasController {
                 Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/ModuloDeNoticias.fxml"));
                 Stage novaJanela = new Stage();
                 novaJanela.setTitle("Museu Treze de Maio - Módulo de Notícias");
-                novaJanela.setScene(new Scene(tela, 1100, 720));
+                novaJanela.setScene(new Scene(tela, 1280, 800));
                 novaJanela.show();
 
                 Stage janelaAtual = (Stage) btnLogout.getScene().getWindow();
@@ -137,35 +162,7 @@ public class ModuloDeNoticiasController {
         }
     }
 
-    // =====================================================================
-    // Métodos auxiliares
-    // =====================================================================
 
-    /** Carrega uma tela (arquivo .fxml da pasta View) na área central da janela. */
-    private Parent abrirTela(String arquivo, String titulo) {
-        try {
-            Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/" + arquivo));
-            areaConteudo.getChildren().setAll(tela);   // tira a tela anterior e coloca a nova
-            lblStatus.setText(titulo);
-            return tela;
-        } catch (IOException ex) {
-            Mensagem.showMessageDialog(null, "Erro ao abrir a tela " + arquivo + ":\n" + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
-            return null;
-        }
-    }
-
-    /** Abre a tela de notícias já na aba escolhida (0 = Notícia, 1 = Notícias cadastradas, 2 = Categorias). */
-    private void abrirAbaNoticias(int aba, String titulo) {
-        Parent tela = abrirTela("CadastroNoticia.fxml", titulo);
-        if (tela != null) {
-            TabPane abas = (TabPane) tela;   // a tela de notícias começa por um TabPane
-            abas.getSelectionModel().select(aba);
-        }
-    }
-
-    // =====================================================================
-    // Declaração dos componentes da tela (ModuloDeNoticias.fxml)
-    // =====================================================================
     @FXML private Menu menuInicio;
     @FXML private MenuItem itemFeed;
     @FXML private Menu menuNoticias;
@@ -187,5 +184,5 @@ public class ModuloDeNoticiasController {
     @FXML private Label lblBoasVindas;
     @FXML private Label lblInstrucaoBoasVindas;
     @FXML private Label lblStatus;
-    // Fim da declaração dos componentes
+
 }

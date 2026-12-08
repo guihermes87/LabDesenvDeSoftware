@@ -9,16 +9,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-
 import inf.museu.modulo_noticias.Mensagem;
 
-/**
- * Tela FeedNoticias.fxml - Feed para os usuários cadastrados acompanharem as publicações.
- * Mostra apenas as notícias com situação "Publicada", da mais recente para a mais antiga.
- */
+
 public class FeedNoticiasController {
 
     private final NoticiaDAO noticiaDAO = new NoticiaDAO();
@@ -32,7 +27,8 @@ public class FeedNoticiasController {
 
         cbFiltroCategoriaFeed.getItems().setAll(categoriaDAO.getCategorias());
 
-        // a notícia em destaque aparece com ★ antes do título
+        // a notícia em destaque
+
         lstNoticiasFeed.setCellFactory(lista -> new ListCell<Noticia>() {
             @Override
             protected void updateItem(Noticia n, boolean vazio) {
@@ -48,6 +44,7 @@ public class FeedNoticiasController {
         });
 
         // ao clicar numa notícia da lista, mostra ela completa à direita
+
         lstNoticiasFeed.getSelectionModel().selectedItemProperty().addListener((obs, antiga, nova) -> {
             if (nova != null) {
                 mostrarNoticia(nova);
@@ -62,7 +59,9 @@ public class FeedNoticiasController {
     private void btnBuscarFeedActionPerformed(ActionEvent evt) {
 
         String titulo = txtBuscaFeed.getText().trim();
-        String categoria = "";   // "" = todas as categorias
+        String categoria = "";   // todas
+
+        //categoria escolhida
         if (cbFiltroCategoriaFeed.getValue() != null) {
             categoria = cbFiltroCategoriaFeed.getValue().getNome();
         }
@@ -91,13 +90,13 @@ public class FeedNoticiasController {
         limparDetalhe();
     }
 
-    /** Coloca as notícias na lista */
+    //Noticias na lista
     private void preencheListaFeed(List<Noticia> noticias) {
         lstNoticiasFeed.getItems().setAll(noticias);
         lblTotalFeed.setText(noticias.size() + " notícia(s)");
     }
 
-    /** Mostra a notícia completa */
+    // Mostra a notícia
     private void mostrarNoticia(Noticia n) {
 
         lblTituloDetalhe.setText(n.getTitulo());
@@ -115,12 +114,11 @@ public class FeedNoticiasController {
         btnFecharNoticia.setDisable(false);
     }
 
-    /** Limpa o painel da direita. */
+    // Limpa o painel
     private void limparDetalhe() {
         lblTituloDetalhe.setText("Selecione uma notícia para ler");
         lblDestaqueDetalhe.setVisible(false);
         lblDestaqueDetalhe.setManaged(false);
-        lblCategoriaDetalhe.setText("");
         lblAutorDetalhe.setText("");
         lblDataDetalhe.setText("");
         lblResumoDetalhe.setText("");
@@ -140,7 +138,6 @@ public class FeedNoticiasController {
     @FXML private Label lblTotalFeed;
     @FXML private Label lblDestaqueDetalhe;
     @FXML private Label lblTituloDetalhe;
-    @FXML private Label lblCategoriaDetalhe;
     @FXML private Label lblAutorDetalhe;
     @FXML private Label lblDataDetalhe;
     @FXML private ImageView imgCapaDetalhe;
