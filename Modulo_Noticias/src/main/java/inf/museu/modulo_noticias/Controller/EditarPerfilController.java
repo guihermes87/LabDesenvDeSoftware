@@ -8,7 +8,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import inf.museu.modulo_noticias.Mensagem;
 
 
 public class EditarPerfilController {
@@ -32,6 +31,7 @@ public class EditarPerfilController {
 
     @FXML
     private void btnCancelarPerfilActionPerformed(ActionEvent evt) {
+
         preencherFormulario();
     }
 
@@ -46,12 +46,12 @@ public class EditarPerfilController {
         String confirmarSenha = pwdConfirmarNovaSenha.getText();
 
         if (nome.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o nome.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o nome.").showAndWait();
             txtNomePerfil.requestFocus();
             return;
         }
         if (email.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o e-mail.").showAndWait();
             txtEmailPerfil.requestFocus();
             return;
         }
@@ -59,7 +59,7 @@ public class EditarPerfilController {
         //Para invalidar o e-mail
 
         if (!email.contains("@") || !email.contains(".")) {
-            Mensagem.showMessageDialog(null, "Informe um e-mail válido.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe um e-mail válido.").showAndWait();
             txtEmailPerfil.requestFocus();
             return;
         }
@@ -67,7 +67,7 @@ public class EditarPerfilController {
         // se já existir no BD
         Usuario donoDoEmail = usuarioDAO.getUsuarioEmail(email);
         if (donoDoEmail != null && !donoDoEmail.getId().equals(logado.getId())) {
-            Mensagem.showMessageDialog(null, "Já existe outro usuário com este e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Já existe outro usuário com este e-mail.").showAndWait();
             txtEmailPerfil.requestFocus();
             return;
         }
@@ -77,22 +77,22 @@ public class EditarPerfilController {
         if (!senhaAtual.isEmpty() || !novaSenha.isEmpty() || !confirmarSenha.isEmpty()) {
 
             if (!encoder.matches(senhaAtual, logado.getSenha())) {
-                Mensagem.showMessageDialog(null, "A senha atual está incorreta.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A senha atual está incorreta.").showAndWait();
                 pwdSenhaAtual.requestFocus();
                 return;
             }
             if (novaSenha.length() < 8) {
-                Mensagem.showMessageDialog(null, "A nova senha deve ter ao menos 8 caracteres.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A nova senha deve ter ao menos 8 caracteres.").showAndWait();
                 pwdNovaSenha.requestFocus();
                 return;
             }
             if (!novaSenha.matches(".*[A-Za-z].*") || !novaSenha.matches(".*[0-9].*")) {   // tem letra? tem número?
-                Mensagem.showMessageDialog(null, "A nova senha deve ter letras e números.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A nova senha deve ter letras e números.").showAndWait();
                 pwdNovaSenha.requestFocus();
                 return;
             }
             if (!novaSenha.equals(confirmarSenha)) {
-                Mensagem.showMessageDialog(null, "A confirmação não confere com a nova senha.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A confirmação não confere com a nova senha.").showAndWait();
                 pwdConfirmarNovaSenha.requestFocus();
                 return;
             }
@@ -114,10 +114,10 @@ public class EditarPerfilController {
             logado.setEmail(email);
             logado.setSenha(senhaFinal);
 
-            Mensagem.showMessageDialog(null, "Salvamento efetuado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Salvamento efetuado com sucesso").showAndWait();
             preencherFormulario();
         } else {
-            Mensagem.showMessageDialog(null, "Erro ao salvar o perfil.", "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao salvar o perfil.").showAndWait();
         }
     }
 

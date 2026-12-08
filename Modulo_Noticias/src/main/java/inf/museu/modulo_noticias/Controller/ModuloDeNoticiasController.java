@@ -11,7 +11,6 @@ import javafx.scene.control.*;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import inf.museu.modulo_noticias.Mensagem;
 import java.io.IOException;
 
 
@@ -63,7 +62,7 @@ public class ModuloDeNoticiasController {
             lblStatus.setText(titulo);
             return tela;
         } catch (IOException ex) {
-            Mensagem.showMessageDialog(null, "Erro ao abrir a tela " + arquivo + ":\n" + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao abrir a tela " + arquivo + ":\n" + ex.getMessage()).showAndWait();
             return null;
         }
     }
@@ -136,14 +135,14 @@ public class ModuloDeNoticiasController {
                 Stage janelaAtual = (Stage) btnLogout.getScene().getWindow();
                 janelaAtual.close();
             } catch (IOException ex) {
-                Mensagem.showMessageDialog(null, "Erro ao abrir o login: " + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+                new Alert(Alert.AlertType.ERROR, "Erro ao abrir o login: " + ex.getMessage()).showAndWait();
             }
             return;
         }
 
-        int resposta = Mensagem.showConfirmDialog(null, "Deseja realmente sair?", "Sair", Mensagem.YES_NO_OPTION);
+        ButtonType resposta = new Alert(Alert.AlertType.CONFIRMATION, "Deseja realmente sair?", ButtonType.YES, ButtonType.NO).showAndWait().orElse(ButtonType.NO);
 
-        if (resposta == Mensagem.YES_OPTION) {
+        if (resposta == ButtonType.YES) {
             Sessao.usuarioLogado = null;
 
             // abre o Módulo de Notícias de novo, agora como visitante, e fecha esta janela
@@ -157,7 +156,7 @@ public class ModuloDeNoticiasController {
                 Stage janelaAtual = (Stage) btnLogout.getScene().getWindow();
                 janelaAtual.close();
             } catch (IOException ex) {
-                Mensagem.showMessageDialog(null, "Erro ao abrir o módulo: " + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+                new Alert(Alert.AlertType.ERROR, "Erro ao abrir o módulo: " + ex.getMessage()).showAndWait();
             }
         }
     }

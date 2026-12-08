@@ -1,7 +1,6 @@
 package inf.museu.modulo_noticias.Controller;
 import inf.museu.modulo_noticias.Model.Usuario;
 import inf.museu.modulo_noticias.DAO.UsuarioDAO;
-import inf.museu.modulo_noticias.Mensagem;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -49,7 +48,7 @@ public class GerenciarUsuariosController {
         preencheTabelaUsuarios(resultado);
 
         if (resultado.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Nenhum usuário encontrado.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Nenhum usuário encontrado.").showAndWait();
         }
     }
 
@@ -71,7 +70,7 @@ public class GerenciarUsuariosController {
         Usuario u = tblUsuarios.getSelectionModel().getSelectedItem();
 
         if (u == null) {
-            Mensagem.showMessageDialog(null, "Selecione um usuário na tabela.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Selecione um usuário na tabela.").showAndWait();
             return;
         }
 
@@ -84,21 +83,21 @@ public class GerenciarUsuariosController {
         Usuario u = tblUsuarios.getSelectionModel().getSelectedItem();
 
         if (u == null) {
-            Mensagem.showMessageDialog(null, "Selecione um usuário na tabela.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Selecione um usuário na tabela.").showAndWait();
             return;
         }
         if (u.isAtivo()) {
-            Mensagem.showMessageDialog(null, "Este usuário já está ativo.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Este usuário já está ativo.").showAndWait();
             return;
         }
 
         u.setAtivo(true);
 
         if (usuarioDAO.editar(u)) {
-            Mensagem.showMessageDialog(null, "Usuário ativado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Usuário ativado com sucesso").showAndWait();
             preencheTabelaUsuarios(usuarioDAO.getUsuarios());
         } else {
-            Mensagem.showMessageDialog(null, "Erro ao ativar o usuário.", "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao ativar o usuário.").showAndWait();
         }
     }
 
@@ -108,20 +107,20 @@ public class GerenciarUsuariosController {
         Usuario u = tblUsuarios.getSelectionModel().getSelectedItem();
 
         if (u == null) {
-            Mensagem.showMessageDialog(null, "Selecione um usuário na tabela.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Selecione um usuário na tabela.").showAndWait();
             return;
         }
 
-        int resposta = Mensagem.showConfirmDialog(null, "Deseja realmente desativar " + u.getNome() + "?", "Desativar", Mensagem.YES_NO_OPTION);
+        ButtonType resposta = new Alert(Alert.AlertType.CONFIRMATION, "Deseja realmente desativar " + u.getNome() + "?", ButtonType.YES, ButtonType.NO).showAndWait().orElse(ButtonType.NO);
 
-        if (resposta == Mensagem.YES_OPTION) {
+        if (resposta == ButtonType.YES) {
             u.setAtivo(false);
 
             if (usuarioDAO.editar(u)) {
-                Mensagem.showMessageDialog(null, "Usuário desativado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+                new Alert(Alert.AlertType.INFORMATION, "Usuário desativado com sucesso").showAndWait();
                 preencheTabelaUsuarios(usuarioDAO.getUsuarios());
             } else {
-                Mensagem.showMessageDialog(null, "Erro ao desativar o usuário.", "Erro", Mensagem.ERROR_MESSAGE);
+                new Alert(Alert.AlertType.ERROR, "Erro ao desativar o usuário.").showAndWait();
             }
         }
     }
@@ -156,7 +155,7 @@ public class GerenciarUsuariosController {
             janela.show();
 
         } catch (Exception ex) {
-            Mensagem.showMessageDialog(null, "Erro ao abrir o cadastro: " + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao abrir o cadastro: " + ex.getMessage()).showAndWait();
         }
     }
 

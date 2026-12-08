@@ -11,7 +11,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import inf.museu.modulo_noticias.Mensagem;
 
 
 public class FeedNoticiasController {
@@ -72,7 +71,7 @@ public class FeedNoticiasController {
         limparDetalhe();
 
         if (resultado.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Nenhuma notícia encontrada.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Nenhuma notícia encontrada.").showAndWait();
         }
     }
 

@@ -10,7 +10,6 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import inf.museu.modulo_noticias.Mensagem;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -69,42 +68,42 @@ public class CadastroNoticiaController {
         }
 
         if (titulo.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o título da notícia.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o título da notícia.").showAndWait();
             txtTituloNoticia.requestFocus();
             return;
         }
         if (titulo.length() > 200) {
-            Mensagem.showMessageDialog(null, "O título pode ter no máximo 200 caracteres.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "O título pode ter no máximo 200 caracteres.").showAndWait();
             txtTituloNoticia.requestFocus();
             return;
         }
         if (resumo.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o resumo da notícia.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o resumo da notícia.").showAndWait();
             txtResumoNoticia.requestFocus();
             return;
         }
         if (resumo.length() > 500) {
-            Mensagem.showMessageDialog(null, "O resumo pode ter no máximo 500 caracteres.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "O resumo pode ter no máximo 500 caracteres.").showAndWait();
             txtResumoNoticia.requestFocus();
             return;
         }
         if (texto.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o texto da notícia.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o texto da notícia.").showAndWait();
             txtTextoNoticia.requestFocus();
             return;
         }
         if (urlImagem.length() > 255) {
-            Mensagem.showMessageDialog(null, "A URL da imagem pode ter no máximo 255 caracteres.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "A URL da imagem pode ter no máximo 255 caracteres.").showAndWait();
             txtUrlImagem.requestFocus();
             return;
         }
         if (categoria == null) {
-            Mensagem.showMessageDialog(null, "Selecione a categoria.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Selecione a categoria.").showAndWait();
             cbCategoriaNoticia.requestFocus();
             return;
         }
         if (situacao.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Selecione a situação.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Selecione a situação.").showAndWait();
             return;
         }
 
@@ -143,11 +142,11 @@ public class CadastroNoticiaController {
         }
 
         if (salvou) {
-            Mensagem.showMessageDialog(null, "Salvamento efetuado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Salvamento efetuado com sucesso").showAndWait();
             limparFormulario();
             preencheTabelaNoticias();
         } else {
-            Mensagem.showMessageDialog(null, "Erro ao salvar a notícia.", "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao salvar a notícia.").showAndWait();
         }
     }
 
@@ -162,7 +161,7 @@ public class CadastroNoticiaController {
         String url = txtUrlImagem.getText().trim();
 
         if (url.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Cole a URL da imagem.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Cole a URL da imagem.").showAndWait();
             txtUrlImagem.requestFocus();
             return;
         }
@@ -182,8 +181,7 @@ public class CadastroNoticiaController {
             imgCapaNoticia.setImage(null);
             lblSemImagem.setVisible(true);
             lblArquivoImagem.setText("Nenhuma imagem carregada");
-            Mensagem.showMessageDialog(null, "Não foi possível carregar a imagem.\nConfira se a URL está correta.",
-                    "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Não foi possível carregar a imagem.\nConfira se a URL está correta.").showAndWait();
         }
     }
 
@@ -203,7 +201,7 @@ public class CadastroNoticiaController {
     private void btnEditarNoticiaActionPerformed(ActionEvent evt) {
         Noticia n = tblNoticias.getSelectionModel().getSelectedItem();
         if (n == null) {
-            Mensagem.showMessageDialog(null, "Selecione uma notícia na tabela.");
+            new Alert(Alert.AlertType.INFORMATION, "Selecione uma notícia na tabela.").showAndWait();
             return;
         }
 
@@ -243,22 +241,22 @@ public class CadastroNoticiaController {
 
         Noticia n = tblNoticias.getSelectionModel().getSelectedItem();
         if (n == null) {
-            Mensagem.showMessageDialog(null, "Selecione uma notícia na tabela.");
+            new Alert(Alert.AlertType.INFORMATION, "Selecione uma notícia na tabela.").showAndWait();
             return;
         }
 
-        int resposta = Mensagem.showConfirmDialog(null, "Deseja realmente excluir?", "Exclusão", Mensagem.YES_NO_OPTION);
+        ButtonType resposta = new Alert(Alert.AlertType.CONFIRMATION, "Deseja realmente excluir?", ButtonType.YES, ButtonType.NO).showAndWait().orElse(ButtonType.NO);
 
-        if (resposta == Mensagem.YES_OPTION) {
+        if (resposta == ButtonType.YES) {
 
             if (nDAO.excluir(n.getId())) {
-                Mensagem.showMessageDialog(null, "ID excluído com sucesso");
+                new Alert(Alert.AlertType.INFORMATION, "ID excluído com sucesso").showAndWait();
                 if (idNoticia == n.getId()) {
                     limparFormulario();   // a notícia excluída estava aberta para edição
                 }
                 preencheTabelaNoticias();
             } else {
-                Mensagem.showMessageDialog(null, "Erro ao excluir a notícia.");
+                new Alert(Alert.AlertType.INFORMATION, "Erro ao excluir a notícia.").showAndWait();
             }
         }
     }
@@ -271,7 +269,7 @@ public class CadastroNoticiaController {
         String descricao = txtDescricaoCategoria.getText().trim();
 
         if (nome.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o nome da categoria.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o nome da categoria.").showAndWait();
             txtNomeCategoria.requestFocus();
             return;
         }
@@ -289,12 +287,12 @@ public class CadastroNoticiaController {
         }
 
         if (salvou) {
-            Mensagem.showMessageDialog(null, "Salvamento efetuado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+            new Alert(Alert.AlertType.INFORMATION, "Salvamento efetuado com sucesso").showAndWait();
             limparCategoria();
             preencheTabelaCategorias();
             preencheTabelaNoticias();
         } else {
-            Mensagem.showMessageDialog(null, "Erro ao salvar a categoria (o nome já existe?).", "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao salvar a categoria (o nome já existe?).").showAndWait();
         }
     }
 
@@ -307,7 +305,7 @@ public class CadastroNoticiaController {
     private void btnEditarCategoriaActionPerformed(ActionEvent evt) {
         Categoria c = tblCategorias.getSelectionModel().getSelectedItem();
         if (c == null) {
-            Mensagem.showMessageDialog(null, "Selecione uma categoria na tabela.");
+            new Alert(Alert.AlertType.INFORMATION, "Selecione uma categoria na tabela.").showAndWait();
             return;
         }
 
@@ -325,20 +323,20 @@ public class CadastroNoticiaController {
     private void btnExcluirCategoriaActionPerformed(ActionEvent evt) {
         Categoria c = tblCategorias.getSelectionModel().getSelectedItem();
         if (c == null) {
-            Mensagem.showMessageDialog(null, "Selecione uma categoria na tabela.");
+            new Alert(Alert.AlertType.INFORMATION, "Selecione uma categoria na tabela.").showAndWait();
             return;
         }
 
-        int resposta = Mensagem.showConfirmDialog(null, "Deseja realmente excluir?", "Exclusão", Mensagem.YES_NO_OPTION);
+        ButtonType resposta = new Alert(Alert.AlertType.CONFIRMATION, "Deseja realmente excluir?", ButtonType.YES, ButtonType.NO).showAndWait().orElse(ButtonType.NO);
 
-        if (resposta == Mensagem.YES_OPTION) {
+        if (resposta == ButtonType.YES) {
 
             if (cDAO.excluir(c.getId())) {
-                Mensagem.showMessageDialog(null, "ID excluído com sucesso");
+                new Alert(Alert.AlertType.INFORMATION, "ID excluído com sucesso").showAndWait();
                 limparCategoria();
                 preencheTabelaCategorias();
             } else {
-                Mensagem.showMessageDialog(null, "Não é possível excluir: existem notícias usando esta categoria.");
+                new Alert(Alert.AlertType.INFORMATION, "Não é possível excluir: existem notícias usando esta categoria.").showAndWait();
             }
         }
     }

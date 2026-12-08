@@ -12,7 +12,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.control.*;
 
-import inf.museu.modulo_noticias.Mensagem;
 
 
 public class LoginController {
@@ -31,12 +30,12 @@ public class LoginController {
         String senha = pwdSenhaLogin.getText();
 
         if (email.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o e-mail.").showAndWait();
             txtEmailLogin.requestFocus();
             return;
         }
         if (senha.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe a senha.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe a senha.").showAndWait();
             pwdSenhaLogin.requestFocus();
             return;
         }
@@ -45,8 +44,9 @@ public class LoginController {
         Usuario usuario = usuarioDAO.getUsuarioEmail(email);
 
         // matches compara a senha digitada com o hash salvo no banco
+
         if (usuario == null || !encoder.matches(senha, usuario.getSenha())) {
-            Mensagem.showMessageDialog(null, "E-mail ou senha inválidos.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "E-mail ou senha inválidos.").showAndWait();
             pwdSenhaLogin.clear();
             pwdSenhaLogin.requestFocus();
             return;
@@ -54,6 +54,7 @@ public class LoginController {
 
 
         // Guarda quem entrou e abre o Módulo de Notícias
+
         Sessao.usuarioLogado = usuario;
 
         try {
@@ -66,7 +67,7 @@ public class LoginController {
             Stage janelaAtual = (Stage) btnEntrar.getScene().getWindow();
             janelaAtual.close();   // fecha o Login
         } catch (Exception ex) {
-            Mensagem.showMessageDialog(null, "Erro ao abrir o módulo: " + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao abrir o módulo: " + ex.getMessage()).showAndWait();
         }
     }
 
@@ -74,6 +75,7 @@ public class LoginController {
     private void btnCriarContaActionPerformed(ActionEvent evt) {
 
         // abre a tela de cadastro numa janela separada
+
         try {
             Parent tela = FXMLLoader.load(getClass().getResource("/inf/museu/modulo_noticias/View/CadastroUsuario.fxml"));
             Stage janela = new Stage();
@@ -81,7 +83,7 @@ public class LoginController {
             janela.setScene(new Scene(tela));
             janela.show();
         } catch (Exception ex) {
-            Mensagem.showMessageDialog(null, "Erro ao abrir o cadastro: " + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao abrir o cadastro: " + ex.getMessage()).showAndWait();
         }
     }
 
@@ -98,7 +100,7 @@ public class LoginController {
             Stage janelaAtual = (Stage) btnEntrar.getScene().getWindow();
             janelaAtual.close();   // fecha o Login
         } catch (Exception ex) {
-            Mensagem.showMessageDialog(null, "Erro ao abrir o módulo: " + ex.getMessage(), "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao abrir o módulo: " + ex.getMessage()).showAndWait();
         }
     }
 

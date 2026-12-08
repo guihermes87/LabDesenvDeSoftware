@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.stage.Stage;
 import javafx.scene.control.*;
 
-import inf.museu.modulo_noticias.Mensagem;
 
 
 public class CadastroUsuarioController {
@@ -67,7 +66,6 @@ public class CadastroUsuarioController {
     @FXML
     private void btnSalvarCadastroActionPerformed(ActionEvent evt) {
 
-
         String nome = txtNome.getText().trim();
         String email = txtEmail.getText().trim();
         String senha = pwdSenha.getText();
@@ -77,17 +75,17 @@ public class CadastroUsuarioController {
 
 
         if (nome.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o nome.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o nome.").showAndWait();
             txtNome.requestFocus();
             return;
         }
         if (email.isEmpty()) {
-            Mensagem.showMessageDialog(null, "Informe o e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe o e-mail.").showAndWait();
             txtEmail.requestFocus();
             return;
         }
         if (!email.contains("@") || !email.contains(".")) {
-            Mensagem.showMessageDialog(null, "Informe um e-mail válido.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Informe um e-mail válido.").showAndWait();
             txtEmail.requestFocus();
             return;
         }
@@ -95,23 +93,24 @@ public class CadastroUsuarioController {
 
         if (idUsuario == 0 || !senha.isEmpty()) {
             if (senha.length() < 8) {
-                Mensagem.showMessageDialog(null, "A senha deve ter ao menos 8 caracteres.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A senha deve ter ao menos 8 caracteres.").showAndWait();
                 pwdSenha.requestFocus();
                 return;
             }
             if (!senha.matches(".*[A-Za-z].*") || !senha.matches(".*[0-9].*")) {   // tem letra? tem número?
-                Mensagem.showMessageDialog(null, "A senha deve ter letras e números.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A senha deve ter letras e números.").showAndWait();
                 pwdSenha.requestFocus();
                 return;
             }
             if (!senha.equals(confirmarSenha)) {
-                Mensagem.showMessageDialog(null, "A confirmação não confere com a senha.", "Atenção", Mensagem.WARNING_MESSAGE);
+                new Alert(Alert.AlertType.WARNING, "A confirmação não confere com a senha.").showAndWait();
                 pwdConfirmarSenha.requestFocus();
                 return;
             }
         }
+
         if (perfil == null) {
-            Mensagem.showMessageDialog(null, "Selecione o perfil.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Selecione o perfil.").showAndWait();
             cbPerfil.requestFocus();
             return;
         }
@@ -120,7 +119,7 @@ public class CadastroUsuarioController {
 
         Usuario existente = usuarioDAO.getUsuarioEmail(email);
         if (existente != null && existente.getId() != idUsuario) {
-            Mensagem.showMessageDialog(null, "Já existe um usuário com este e-mail.", "Atenção", Mensagem.WARNING_MESSAGE);
+            new Alert(Alert.AlertType.WARNING, "Já existe um usuário com este e-mail.").showAndWait();
             txtEmail.requestFocus();
             return;
         }
@@ -151,17 +150,17 @@ public class CadastroUsuarioController {
 
         if (salvou) {
             if (cadastroPublico) {
-                Mensagem.showMessageDialog(null, "Conta criada com sucesso. Faça o login para acompanhar o feed.", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+                new Alert(Alert.AlertType.INFORMATION, "Conta criada com sucesso. Faça o login para acompanhar o feed.").showAndWait();
                 fecharJanela();
             } else if (idUsuario != 0) {
-                Mensagem.showMessageDialog(null, "Salvamento efetuado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+                new Alert(Alert.AlertType.INFORMATION, "Salvamento efetuado com sucesso").showAndWait();
                 fecharJanela();   // volta para o Gerenciar usuários
             } else {
-                Mensagem.showMessageDialog(null, "Salvamento efetuado com sucesso", "Mensagem", Mensagem.INFORMATION_MESSAGE);
+                new Alert(Alert.AlertType.INFORMATION, "Salvamento efetuado com sucesso").showAndWait();
                 limparCadastro();
             }
         } else {
-            Mensagem.showMessageDialog(null, "Erro ao salvar o usuário.", "Erro", Mensagem.ERROR_MESSAGE);
+            new Alert(Alert.AlertType.ERROR, "Erro ao salvar o usuário.").showAndWait();
         }
     }
 
